@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Learning Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="star-layer-2"></div>
+    <div class="star-layer-3"></div>
+    <div class="container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <button class="profile-button" onclick="openProfileModal()">
+                    <div class="profile-icon-container">
+                        <img id="profileIcon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='35' r='20' fill='%2300d4ff'/%3E%3Ccircle cx='50' cy='80' r='30' fill='%2300d4ff'/%3E%3C/svg%3E" alt="Profile" class="profile-icon">
+                    </div>
+                    <span class="profile-label">Profile</span>
+                </button>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#todo-list" class="active"><i class="fas fa-tasks"></i> To Do List</a></li>
+                <li><a href="#current"><i class="fas fa-play-circle"></i> Current</a></li>
+                <li><a href="#planned"><i class="fas fa-clock"></i> Planned</a></li>
+                <li><a href="#completed"><i class="fas fa-check-circle"></i> Completed</a></li>
+                <li><a href="#add-item"><i class="fas fa-plus"></i> Add Item</a></li>
+                <li><a href="#settings"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- To Do List Section -->
+            <section id="todo-list" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-tasks"></i> To Do List</h2>
+                    <button class="add-btn" onclick="openAddModal('todo')">
+                        <i class="fas fa-plus"></i> Add Task
+                    </button>
+                </div>
+                <div class="cards-container" id="todo-cards">
+                    <!-- To Do cards will be dynamically added here -->
+                </div>
+            </section>
+
+            <header class="header">
+                <h1>My Learning Journey</h1>
+                <p>Track your progress, plan your future, celebrate your achievements</p>
+                <button onclick="testDetailsModal()" style="background: #00d4ff; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; margin-top: 10px;">Test Details Modal</button>
+            </header>
+
+            <!-- Current Section -->
+            <section id="current" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-play-circle"></i> Currently Working On</h2>
+                    <button class="add-btn" onclick="openAddModal('current')">
+                        <i class="fas fa-plus"></i> Add Item
+                    </button>
+                </div>
+                <div class="cards-container" id="current-cards">
+                    <!-- Cards will be dynamically added here -->
+                </div>
+            </section>
+
+            <!-- Planned Section -->
+            <section id="planned" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-clock"></i> Planned & Next</h2>
+                    <button class="add-btn" onclick="openAddModal('planned')">
+                        <i class="fas fa-plus"></i> Add Item
+                    </button>
+                </div>
+                <div class="cards-container" id="planned-cards">
+                    <!-- Cards will be dynamically added here -->
+                </div>
+            </section>
+
+            <!-- Completed Section -->
+            <section id="completed" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-check-circle"></i> Completed</h2>
+                    <button class="add-btn" onclick="openAddModal('completed')">
+                        <i class="fas fa-plus"></i> Add Item
+                    </button>
+                </div>
+                <div class="cards-container" id="completed-cards">
+                    <!-- Cards will be dynamically added here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal profile-modal">
+        <div class="modal-content profile-modal-content">
+            <span class="close" onclick="closeProfileModal()">&times;</span>
+            <h2>Update Profile</h2>
+            
+            <div class="profile-preview-container">
+                <img id="profilePreview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='35' r='20' fill='%2300d4ff'/%3E%3Ccircle cx='50' cy='80' r='30' fill='%2300d4ff'/%3E%3C/svg%3E" alt="Profile Preview" class="profile-preview">
+                <div class="upload-section">
+                    <input type="file" id="profilePicInput" accept="image/*" onchange="previewProfileImage(this)">
+                    <label for="profilePicInput" class="upload-btn">
+                        <i class="fas fa-upload"></i> Upload Photo
+                    </label>
+                </div>
+            </div>
+            
+            <form id="profileForm" class="profile-form">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bio">Short Bio</label>
+                    <textarea id="bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary save-profile-btn">
+                        <i class="fas fa-save"></i> Save Profile
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="closeProfileModal()">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New Item</h2>
+            <form id="addItemForm">
+                <div class="form-group">
+                    <label for="itemTitle">Title *</label>
+                    <input type="text" id="itemTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemDescription">Description</label>
+                    <textarea id="itemDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="itemLink">Link</label>
+                    <input type="url" id="itemLink" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label for="itemImage">Image URL</label>
+                    <input type="url" id="itemImage" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label for="itemProgress">Progress (%)</label>
+                    <input type="range" id="itemProgress" min="0" max="100" value="0">
+                    <span id="progressValue">0%</span>
+                </div>
+                <div class="form-group" id="certificateField" style="display: none;">
+                    <label for="itemCertificate">Certificate URL (Optional)</label>
+                    <input type="url" id="itemCertificate" placeholder="https://...">
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">Add Item</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Item Details Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content details-modal">
+            <span class="close" onclick="closeDetailsModal()">&times;</span>
+            <div id="itemDetails">
+                <!-- Details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Personal Info Modal -->
+    <div id="personalModal" class="modal">
+        <div class="modal-content personal-modal">
+            <span class="close" onclick="closePersonalModal()">&times;</span>
+            <h2>Edit Personal Info</h2>
+            <form id="personalForm">
+                <div class="personal-pic-upload">
+                    <img id="personalPreview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='35' r='20' fill='%2300d4ff'/%3E%3Ccircle cx='50' cy='80' r='30' fill='%2300d4ff'/%3E%3C/svg%3E" alt="Personal Preview" class="personal-preview-pic">
+                    <div class="file-upload-container">
+                        <input type="file" id="personalPicInput" accept="image/*" onchange="previewPersonalPic(this)">
+                        <label for="personalPicInput" class="upload-btn">
+                            <i class="fas fa-upload"></i> Choose Photo
+                        </label>
+                        <span id="fileSelectedText" class="file-selected-text">No file selected</span>
+                    </div>
+                    <button type="button" id="uploadPicBtn" class="btn-primary upload-pic-btn" onclick="uploadProfilePic()" disabled>
+                        <i class="fas fa-cloud-upload-alt"></i> Upload Picture
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label for="personalNameInput">Name</label>
+                    <input type="text" id="personalNameInput" required>
+                </div>
+                <div class="form-group">
+                    <label for="personalBioInput">Bio</label>
+                    <input type="text" id="personalBioInput" placeholder="e.g., Web Developer & Learner">
+                </div>
+                <div class="form-group">
+                    <label for="personalAbout">About Me</label>
+                    <textarea id="personalAbout" rows="4" placeholder="Tell us about yourself..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="personalEmail">Email</label>
+                    <input type="email" id="personalEmail" placeholder="your.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="personalLocation">Location</label>
+                    <input type="text" id="personalLocation" placeholder="City, Country">
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">Save Personal Info</button>
+                    <button type="button" class="btn-secondary" onclick="closePersonalModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- About Me Modal -->
+    <div id="aboutMeModal" class="modal">
+        <div class="modal-content about-modal">
+            <span class="close" onclick="closeAboutMeModal()">&times;</span>
+            <div id="aboutMeContent">
+                <!-- About Me content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html> 
